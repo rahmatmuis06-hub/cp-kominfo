@@ -1,0 +1,23 @@
+{
+    "name": "kominfo/genbi-ung-backend",
+    "description": "Backend API for Content Planning GenBI UNG",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "firebase/php-jwt": "^6.10",
+        "google/apiclient": "2.15"
+    },
+    "autoload": {
+        "psr-4": {
+            "Config\\": "config/",
+            "Helpers\\": "helpers/",
+            "Controllers\\": "controllers/",
+            "Middleware\\": "middleware/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "google/apiclient-services": true
+        }
+    }
+}

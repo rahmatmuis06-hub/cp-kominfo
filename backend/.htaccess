@@ -1,0 +1,15 @@
+RewriteEngine On
+
+# Allow large file uploads
+php_value upload_max_filesize 50M
+php_value post_max_size 55M
+php_value max_execution_time 300
+
+# Pass Authorization header
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+# Redirect all requests to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
